@@ -2,6 +2,10 @@
 
 Catatan riwayat dan sesi pengembangan. Tambahkan entri baru di bagian atas.
 
+## 2026-12-29 — Merge Prioritas 1 & 2 ke `master`
+
+Branch `feat/prioritas-1-2` (commit `1185a7c` dan `12cc91a`) di-merge secara fast-forward ke branch `master` di working tree utama setelah direview. `AGENTS.md`, `README.md`, dan seluruh `docs/` sudah diperbarui sesuai kondisi terbaru. `origin/master` belum di-push.
+
 ## 2026-12-29 — Revisi setelah review: 12 proyek selesai & pendidikan Jepang dikembalikan
 
 - `personalData.stats`: nilai proyek diubah dari `3` menjadi `12` dengan label `Proyek Selesai`; 3 kartu portofolio yang ditampilkan tetap merupakan proyek unggulan (dari total 12 proyek yang sudah dikerjakan, tidak semua ditampilkan).
@@ -10,7 +14,7 @@ Catatan riwayat dan sesi pengembangan. Tambahkan entri baru di bagian atas.
 
 ## 2026-12-29 — Prioritas 1 & 2: UX mobile/portofolio/kontak + sinkronisasi konten dengan CV baru
 
-**Cakupan:** mengerjakan Prioritas 1 (kartu portofolio, menu mobile, CTA Hero, form kontak) dan Prioritas 2 (konten & skill dari CV baru, tanpa proyek AI) di branch `feat/prioritas-1-2`. Perubahan **belum di-merge ke `master`** agar bisa direview dulu.
+**Cakupan:** mengerjakan Prioritas 1 (kartu portofolio, menu mobile, CTA Hero, form kontak) dan Prioritas 2 (konten & skill dari CV baru, tanpa proyek AI) di branch `feat/prioritas-1-2`; perubahan sudah di-merge ke `master` setelah direview.
 
 **Perubahan utama:**
 1. **Portofolio (`PortfolioSection.tsx`, `data.ts`):** overlay hover yang menyembunyikan info dihapus; judul, deskripsi, tag, dan tombol Demo/GitHub selalu tampil di bawah gambar. `demo` kini opsional. Dipakai tipe `Portfolio` dari `data.ts` (interface lokal dihapus). Isi 3 proyek diselaraskan dengan CV: Web Manajemen Toko (POS) (React.js, Tailwind CSS, Supabase), E-Learning Website (React.js, Vite, Tailwind CSS; sampul `public/images/elearning-cover.svg`; tanpa Demo), Online Course Platform (React.js, Redux Toolkit, Express.js). Grid `md:grid-cols-2 lg:grid-cols-3`.
