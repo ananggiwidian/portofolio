@@ -90,7 +90,7 @@ export const personalData: PersonalData = {
     "Saya Full Stack Web Developer lulusan bootcamp Harisenin.com dan mahasiswa tingkat akhir S1 Sistem Informasi (IPK 3,35). Saya terbiasa membangun aplikasi web dengan React.js, Tailwind CSS, dan Supabase — mulai dari aplikasi manajemen toko (POS) hingga website e-learning. Latar belakang studi Matematika melatih saya berpikir analitis dalam memecahkan masalah, dan saat ini saya terus mendalami AI serta Machine Learning.",
   stats: [
     { id: 'years', value: '2', label: 'Tahun Belajar & Membangun' },
-    { id: 'projects', value: '3', label: 'Proyek' },
+    { id: 'projects', value: '12', label: 'Proyek Selesai' },
     { id: 'certifications', value: '2', label: 'Pelatihan & Sertifikasi' },
   ],
   softSkills: ["Kolaborasi", "Riset", "Komunikasi", "Detail-Orientasi"],
@@ -156,6 +156,11 @@ export const personalData: PersonalData = {
       note: "IPK 3,35 (sementara) · Seluruh mata kuliah selesai, menunggu wisuda",
     },
     {
+      degree: "Japanese Language & Culture",
+      institution: "Human Academy Osaka, Japan",
+      year: "2022 – 2024",
+    },
+    {
       degree: "Pendidikan Matematika",
       institution: "Universitas Lampung",
       year: "Mulai 2018",
@@ -173,6 +178,8 @@ export const personalData: PersonalData = {
       issuer: "Udemy",
     },
   ],
+  // 3 proyek unggulan yang ditampilkan di section Portofolio.
+  // Total 12 proyek sudah dikerjakan; tidak semua ditampilkan di sini.
   portfolio: [
     {
       title: "Web Manajemen Toko (POS)",
