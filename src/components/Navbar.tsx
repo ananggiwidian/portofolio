@@ -44,16 +44,23 @@ const Navbar = () => {
           : 'bg-transparent py-6'
       }`}
     >
-      <div className="container mx-auto px-6 flex justify-between items-center">
-        <a href="#hero" className="font-display text-2xl tracking-wider text-gold">
-          AW
+      <div className="container mx-auto px-4 md:px-6 flex justify-between items-center gap-4">
+        <a href="#hero" className="flex items-center gap-2 shrink-0">
+          <img
+            src="/images/azcurt-mark.png"
+            alt="Logo Azcurt"
+            className="h-8 lg:h-10 w-auto rounded-md"
+          />
+          <span className="font-display text-lg lg:text-2xl tracking-[0.15em] lg:tracking-[0.2em] text-gold whitespace-nowrap">
+            AZCURT
+          </span>
         </a>
-        <div className="hidden md:flex space-x-8">
+        <div className="hidden md:flex md:space-x-4 lg:space-x-8">
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
-              className={`text-sm uppercase tracking-wider transition-colors hover:text-gold ${
+              className={`text-xs lg:text-sm uppercase tracking-wide lg:tracking-wider whitespace-nowrap transition-colors hover:text-gold ${
                 activeSection === link.id ? 'text-gold' : ''
               }`}
             >

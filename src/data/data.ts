@@ -113,30 +113,23 @@ export const personalData: PersonalData = {
   },
 ],
   portfolio: [
-    // {
-    //   title: "Elysian Lookbook",
-    //   description: "Website lookbook interaktif untuk brand fashion dengan transisi halus.",
-    //   image: "/images/portfolio1.jpg",
-    //   tags: ["React", "GSAP", "Tailwind"],
-    //   demo: "https://demo.com",
-    //   github: "https://github.com/",
-    // },
-    // {
-    //   title: "ArchiViz Gallery",
-    //   description: "Galeri portofolio arsitektur dengan visualisasi 3D ringan.",
-    //   image: "/images/portfolio2.jpg",
-    //   tags: ["Three.js", "Next.js", "SCSS"],
-    //   demo: "https://demo.com",
-    //   github: "https://github.com/",
-    // },
-    // {
-    //   title: "Motion Brand",
-    //   description: "Microsite interaktif untuk kampanye brand dengan animasi scroll.",
-    //   image: "/images/portfolio3.jpg",
-    //   tags: ["Framer Motion", "Vue", "GSAP"],
-    //   demo: "https://demo.com",
-    //   github: "https://github.com/",
-    // },
+    {
+      title: "Web Management Toko",
+      description: "Sistem manajemen toko online dengan fitur lengkap untuk pemilik bisnis.",
+      image: "/images/portfolio1.PNG",
+      tags: ["React", "supabase", "Tailwind"],
+      demo: "https://web-manajemen-toko.vercel.app/",
+      github: "https://github.com/ananggiwidian/web-manajemen-toko",
+    },
+    {
+      title: "Online Course Platform",
+      description: "Plataform kursus online dengan fitur pembelajaran interaktif.",
+      image: "/images/portfolio2.PNG",
+      tags: ["backend", "Next.js", "Tailwind"],
+      demo: "https://online-couse2.vercel.app/",
+      github: "https://github.com/ananggiwidian/OnlineCouse2",
+    },
+  
   ],
   // testimonials: [
   //   {
@@ -153,9 +146,9 @@ export const personalData: PersonalData = {
   //   },
   // ],
   social: {
-    linkedin: "https://linkedin.com/in/",
-    github: "https://github.com/",
-    instagram: "https://instagram.com/",
+    linkedin: "https://www.linkedin.com/in/ananggi-widian/",
+    github: "https://github.com/ananggiwidian",
+    instagram: "https://instagram.com/ananggiwidian",
   },
   footerTagline: "Building the future with machine intelligence.",
 };

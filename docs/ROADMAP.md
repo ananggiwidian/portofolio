@@ -1,14 +1,13 @@
 # Roadmap
 
-Urutan prioritas disusun berdasarkan audit 2026-12-29. Setiap fase sebaiknya diverifikasi dengan `npm run lint` dan `npm run build` (setelah `npm install`).
+Urutan prioritas disusun berdasarkan audit 2026-12-29 dan pembaruan setelah branding Azcurt, aset foto/CV/portofolio, serta verifikasi build/lint. Setiap perubahan sebaiknya diverifikasi dengan `npm run lint` dan `npm run build`.
 
-## P0 — Verifikasi baseline & perbaikan yang terlihat pengguna
+## P0 — Perbaikan yang terlihat pengguna
 
-1. Jalankan `npm install`, `npm run lint`, `npm run build`; catat error yang muncul (terutama kompatibilitas utility Tailwind v4 seperti `hover:bg-opacity-80`).
-2. Lengkapi aset yang hilang di `public/`: `grain.png`, `images/profile.jpg`, `cv.pdf` (atau ganti referensinya bila aset tidak dipakai).
-3. Isi `personalData.portfolio` dengan proyek nyata (atau sembunyikan section bila masih kosong) beserta gambar proyeknya.
-4. Ganti data placeholder: URL sosial, email kontak (samakan teks dan `mailto:`), typo `AI Enginer` → `AI Engineer`.
-5. Ganti sisa identitas template: inisial loading `"AL"` → inisial pemilik, title/favicon di `index.html`, README, gambar/komentar bernama "Alessandra".
+1. ~~Lengkapi aset yang hilang di `public/`: `images/profile.jpg`, `cv.pdf`~~ → selesai: `images/profile.jpg` dan `file/cv.docx` sudah tersedia. Sisa: tambahkan `public/grain.png` (atau hapus referensinya di `src/index.css`).
+2. ~~Isi `personalData.portfolio` dengan proyek nyata beserta gambar proyeknya.~~ → selesai: 2 proyek sudah tampil.
+3. ~~Ganti data placeholder: URL sosial.~~ → selesai. Sisa: samakan email kontak (teks `example@gmail.com` vs `mailto:hello@alessandra.dev`) dan perbaiki typo `AI Enginer` → `AI Engineer`.
+4. ~~Ganti sisa identitas template: inisial loading `"AL"`, title/favicon di `index.html`.~~ → selesai: loading screen dan navbar memakai logo/teks Azcurt, title `Azcurt — Build, Deploy, Scale`, favicon `/favicon.png`. Sisa: `README.md` masih template Vite dan komentar bernama "Alessandra".
 
 ## P1 — Perbaikan bug & konsistensi
 
@@ -18,14 +17,16 @@ Urutan prioritas disusun berdasarkan audit 2026-12-29. Setiap fase sebaiknya div
 4. Hapus duplikasi `@variant dark` di `src/index.css`.
 5. Perbaiki animasi exit `LoadingScreen` (saat ini komponen langsung unmount saat `loading` menjadi false) dan pastikan tidak ada flash tema saat load.
 6. Evaluasi `BrowserRouter` yang tidak terpakai: hapus jika tidak butuh routing, atau tambahkan routes nyata.
+7. Perbaiki urutan `@import` Google Fonts di `src/index.css` agar warning build hilang (letakkan sebelum aturan lain atau pindahkan ke `index.html`).
 
 ## P2 — Kelengkapan fitur & kualitas konten
 
 1. Rapikan konsistensi bahasa konten (UI Indonesia vs isi `about`/experience Inggris) dan perbaiki typo.
-2. SEO dasar: meta description, Open Graph, favicon kustom, judul halaman yang bermakna.
+2. SEO lanjutan: Open Graph/Twitter tags, `og:image`, sitemap.
 3. Aksesibilitas: pastikan dark-mode toggle punya `aria-label`, cek kontras dan fokus keyboard pada custom cursor/form.
 4. Pertimbangkan preferensi dark mode sistem sebagai default sebelum tersimpan di `localStorage`.
 5. Jika form kontak butuh backend, dokumentasikan dan buat `docs/API_DOCUMENTATION.md` serta `docs/DATABASE.md` saat itu juga.
+6. Ganti `README.md` bawaan Vite dengan dokumentasi project yang sesuai.
 
 ## P3 — Engineering hygiene
 
@@ -37,8 +38,8 @@ Urutan prioritas disusun berdasarkan audit 2026-12-29. Setiap fase sebaiknya div
 
 ## Kriteria selesai tahap awal
 
-- `npm run lint` dan `npm run build` lolos.
-- Tidak ada request aset 404 untuk gambar/CV yang direferensikan.
-- Section portofolio terisi atau disembunyikan secara sengaja.
+- `npm run lint` dan `npm run build` lolos. *(sudah tercapai; build masih punya warning CSS dan `/grain.png`)*
+- Tidak ada request aset 404 untuk gambar/CV yang direferensikan. *(tinggal `/grain.png`)*
+- Section portofolio terisi atau disembunyikan secara sengaja. *(sudah terisi 2 proyek)*
 - Form kontak berperilaku jelas dan tidak me-reload halaman tanpa umpan balik.
 - Navigasi dapat digunakan di mobile.

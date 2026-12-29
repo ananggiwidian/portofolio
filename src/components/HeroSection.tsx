@@ -24,7 +24,7 @@ const HeroSection = () => {
               Lihat Portofolio
             </a>
             <a
-              href="/cv.pdf"
+              href="/file/cv.docx"
               download
               className="px-8 py-3 border border-gold text-gold uppercase tracking-wider hover:bg-gold hover:text-charcoal transition"
             >

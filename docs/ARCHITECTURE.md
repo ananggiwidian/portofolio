@@ -45,8 +45,8 @@ index.html
 |---|---|---|
 | `src/data/data.ts` | Satu-satunya sumber konten (`personalData`) dan definisi tipe internal (`PersonalData`, `Skill`, `Experience`, dll.) | — |
 | `src/hooks/useDarkMode.ts` | Hook tema: init dari `localStorage.theme`, toggle class `.dark` di `<html>`, simpan `"dark"`/`"light"` | React |
-| `src/components/Navbar.tsx` | Navigasi anchor, scroll-spy berbasis `document.getElementById`, tombol toggle tema | `useDarkMode`, section IDs |
-| `src/components/HeroSection.tsx` | Nama, title, tagline, CTA `#portfolio`, tombol unduh `/cv.pdf`, foto profil | `personalData` |
+| `src/components/Navbar.tsx` | Navigasi anchor, scroll-spy berbasis `document.getElementById`, tombol toggle tema, brand logo Azcurt (`/images/azcurt-mark.png` + teks `AZCURT`) | `useDarkMode`, section IDs |
+| `src/components/HeroSection.tsx` | Nama, title, tagline, CTA `#portfolio`, tombol unduh `/file/cv.docx`, foto profil `/images/profile.jpg` | `personalData` |
 | `src/components/AboutSection.tsx` | About, 3 statistik, soft skills dengan animasi in-view | `react-intersection-observer`, `framer-motion`, `personalData` |
 | `src/components/SkillsSection.tsx` | Progress bar skills beranimasi | idem |
 | `src/components/ExperienceSection.tsx` | Timeline pengalaman kerja | idem |
@@ -55,7 +55,7 @@ index.html
 | `src/components/ContactSection.tsx` | Form kontak (UI saja) + link sosial + email | idem |
 | `src/components/Footer.tsx` | Nama + tagline + tahun berjalan | `personalData` |
 | `src/components/CustomCursor.tsx` | Membuat elemen `.custom-cursor` & `.custom-cursor-ring` via DOM API, mengikuti `mousemove` | `index.css` styles |
-| `src/components/LoadingScreen.tsx` | Overlay loading 2 detik, inisial "AL" | `framer-motion` |
+| `src/components/LoadingScreen.tsx` | Overlay loading 2 detik dengan logo mark Azcurt (`/images/azcurt-mark.png`) + teks `AZCURT` | `framer-motion` |
 | `src/components/Divider.tsx` | Garis pemisah `<hr>` | — |
 | `src/index.css` | `@import "tailwindcss"`, token tema `@theme`, base style, style custom cursor, aturan dark variant | Google Fonts (eksternal) |
 
@@ -74,11 +74,12 @@ index.html
   - Animasi: `fade-in`, `slide-up` + keyframes
 - **Dark mode** berbasis class `.dark`, bukan preferensi sistem. Default light.
 - **Custom cursor**: `html { cursor: none }` di desktop; cursor kustom dibuat lewat DOM di `CustomCursor.tsx` dan disembunyikan pada layar ≤768px.
-- **Responsif**: layout memakai utility `md:`/`lg:`; namun menu navigasi disembunyikan di bawah `md` tanpa pengganti (tidak ada menu mobile).
+- **Responsif**: layout memakai utility `md:`/`lg:`; navbar memakai spacing lebih rapat di `md` dan lebih lega di `lg` (`text-xs lg:text-sm`, `md:space-x-4 lg:space-x-8`). Menu navigasi masih disembunyikan di bawah `md` tanpa pengganti (tidak ada menu mobile).
+- **Branding & aset**: logo Azcurt memakai mark `/images/azcurt-mark.png` di navbar/loading screen, logo lengkap `/images/azcurt-logo.jpg`, dan favicon `/favicon.png`; foto profil `/images/profile.jpg`; CV `/file/cv.docx`; gambar portofolio `/images/portfolio1.PNG` dan `/images/portfolio2.PNG`. Semua aset ada di `public/` dan direferensikan dengan path absolut dari root.
 
 ## Batasan arsitektural saat ini
 
 - Tidak ada pemisahan tipe: `Project` di `PortfolioSection.tsx` diduplikasi dari `interface Portfolio` di `data.ts`; beberapa tipe `data.ts` tidak diekspor.
 - Tidak ada layer service/API; form kontak belum memiliki handler.
-- Aset statis dirujuk dengan path absolut dari `public/`, tetapi aset belum tersedia.
+- `/grain.png` yang direferensikan `src/index.css` masih belum tersedia di `public/`.
 - Bahasa kode/komentar bercampur Indonesia–Inggris; konten UI utama berbahasa Indonesia.
