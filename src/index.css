@@ -34,9 +34,11 @@
   html {
     scroll-behavior: smooth;
     cursor: none; /* Hide default cursor for custom cursor */
+    overflow-x: clip;
   }
   body {
     @apply bg-offwhite dark:bg-charcoal text-charcoal dark:text-offwhite font-body;
+    overflow-x: clip; /* Cegah ring animate-ping di Hero memicu scroll horizontal di mobile */
     background-image: url('/grain.png'); /* Taruh grain.png di public/ */
     background-repeat: repeat;
     background-size: 150px;

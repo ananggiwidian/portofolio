@@ -3,7 +3,7 @@ import { personalData } from '../data/data';
 
 const HeroSection = () => {
   return (
-    <section id="hero" className="min-h-screen flex items-center pt-20 pb-16 px-6">
+    <section id="hero" className="min-h-screen flex items-center pt-24 pb-16 px-6 overflow-hidden">
       <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -16,17 +16,17 @@ const HeroSection = () => {
           </h1>
           <p className="text-xl md:text-2xl text-gold">{personalData.title}</p>
           <p className="text-lg max-w-md">{personalData.heroTagline}</p>
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-4">
             <a
               href="#portfolio"
-              className="px-8 py-3 bg-gold text-charcoal font-medium uppercase tracking-wider hover:bg-opacity-80 transition"
+              className="w-full sm:w-auto text-center px-8 py-3 bg-gold text-charcoal font-medium uppercase tracking-wider hover:bg-gold/80 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               Lihat Portofolio
             </a>
             <a
-              href="/file/cv.docx"
-              download
-              className="px-8 py-3 border border-gold text-gold uppercase tracking-wider hover:bg-gold hover:text-charcoal transition"
+              href="/file/CV_Ananggi_Widian.pdf"
+              download="CV_Ananggi_Widian.pdf"
+              className="w-full sm:w-auto text-center px-8 py-3 border border-gold text-gold uppercase tracking-wider hover:bg-gold hover:text-charcoal transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               Unduh CV
             </a>
@@ -42,11 +42,14 @@ const HeroSection = () => {
             <div className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-gold">
               <img
                 src={personalData.profileImage}
-                alt={personalData.name}
+                alt={`Foto ${personalData.name}`}
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="absolute inset-0 rounded-full border-2 border-gold animate-ping opacity-30"></div>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full border-2 border-gold animate-ping opacity-30"
+            ></div>
           </div>
         </motion.div>
       </div>

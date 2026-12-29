@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Sampul proyek E-Learning Website">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D0D0D"/>
+      <stop offset="1" stop-color="#1B1812"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9A84C"/>
+      <stop offset="1" stop-color="#E8D08C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1090" cy="80" r="230" fill="#C9A84C" opacity="0.08"/>
+  <circle cx="90" cy="640" r="200" fill="#C9A84C" opacity="0.06"/>
+
+  <rect x="110" y="110" width="980" height="450" rx="18" fill="#131210" stroke="#C9A84C" stroke-opacity="0.35"/>
+  <rect x="110" y="110" width="980" height="54" rx="18" fill="#1C1A15"/>
+  <rect x="110" y="146" width="980" height="18" fill="#1C1A15"/>
+  <circle cx="146" cy="137" r="7" fill="#C9A84C" opacity="0.85"/>
+  <circle cx="170" cy="137" r="7" fill="#C9A84C" opacity="0.45"/>
+  <circle cx="194" cy="137" r="7" fill="#C9A84C" opacity="0.25"/>
+  <rect x="240" y="127" width="300" height="20" rx="10" fill="#F5F0E8" opacity="0.08"/>
+
+  <!-- Kolom kiri: hero -->
+  <rect x="150" y="200" width="380" height="26" rx="7" fill="url(#gold)" opacity="0.92"/>
+  <rect x="150" y="240" width="300" height="26" rx="7" fill="url(#gold)" opacity="0.55"/>
+  <rect x="150" y="292" width="330" height="10" rx="5" fill="#F5F0E8" opacity="0.28"/>
+  <rect x="150" y="312" width="260" height="10" rx="5" fill="#F5F0E8" opacity="0.18"/>
+  <rect x="150" y="352" width="148" height="40" rx="20" fill="#C9A84C"/>
+  <rect x="176" y="368" width="96" height="8" rx="4" fill="#0D0D0D" opacity="0.8"/>
+
+  <!-- Kartu kursus -->
+  <g>
+    <rect x="150" y="424" width="170" height="100" rx="10" fill="#F5F0E8" opacity="0.06" stroke="#C9A84C" stroke-opacity="0.25"/>
+    <rect x="166" y="440" width="138" height="44" rx="6" fill="#C9A84C" opacity="0.2"/>
+    <rect x="166" y="496" width="104" height="8" rx="4" fill="#F5F0E8" opacity="0.4"/>
+    <rect x="166" y="510" width="72" height="6" rx="3" fill="#F5F0E8" opacity="0.2"/>
+  </g>
+  <g>
+    <rect x="336" y="424" width="170" height="100" rx="10" fill="#F5F0E8" opacity="0.06" stroke="#C9A84C" stroke-opacity="0.25"/>
+    <rect x="352" y="440" width="138" height="44" rx="6" fill="#C9A84C" opacity="0.2"/>
+    <rect x="352" y="496" width="104" height="8" rx="4" fill="#F5F0E8" opacity="0.4"/>
+    <rect x="352" y="510" width="72" height="6" rx="3" fill="#F5F0E8" opacity="0.2"/>
+  </g>
+
+  <!-- Kolom kanan: preview video -->
+  <rect x="570" y="196" width="470" height="330" rx="14" fill="#F5F0E8" opacity="0.05" stroke="#C9A84C" stroke-opacity="0.3"/>
+  <rect x="594" y="220" width="422" height="178" rx="10" fill="url(#gold)" opacity="0.16"/>
+  <circle cx="805" cy="309" r="36" fill="#C9A84C"/>
+  <path d="M795 292 L824 309 L795 326 Z" fill="#0D0D0D"/>
+  <rect x="594" y="418" width="240" height="14" rx="7" fill="#F5F0E8" opacity="0.45"/>
+  <rect x="594" y="446" width="330" height="10" rx="5" fill="#F5F0E8" opacity="0.22"/>
+  <rect x="594" y="466" width="270" height="10" rx="5" fill="#F5F0E8" opacity="0.16"/>
+  <rect x="594" y="494" width="110" height="10" rx="5" fill="#C9A84C" opacity="0.75"/>
+</svg>

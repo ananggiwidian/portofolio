@@ -2,6 +2,29 @@
 
 Catatan riwayat dan sesi pengembangan. Tambahkan entri baru di bagian atas.
 
+## 2026-12-29 — Prioritas 1 & 2: UX mobile/portofolio/kontak + sinkronisasi konten dengan CV baru
+
+**Cakupan:** mengerjakan Prioritas 1 (kartu portofolio, menu mobile, CTA Hero, form kontak) dan Prioritas 2 (konten & skill dari CV baru, tanpa proyek AI) di branch `feat/prioritas-1-2`. Perubahan **belum di-merge ke `master`** agar bisa direview dulu.
+
+**Perubahan utama:**
+1. **Portofolio (`PortfolioSection.tsx`, `data.ts`):** overlay hover yang menyembunyikan info dihapus; judul, deskripsi, tag, dan tombol Demo/GitHub selalu tampil di bawah gambar. `demo` kini opsional. Dipakai tipe `Portfolio` dari `data.ts` (interface lokal dihapus). Isi 3 proyek diselaraskan dengan CV: Web Manajemen Toko (POS) (React.js, Tailwind CSS, Supabase), E-Learning Website (React.js, Vite, Tailwind CSS; sampul `public/images/elearning-cover.svg`; tanpa Demo), Online Course Platform (React.js, Redux Toolkit, Express.js). Grid `md:grid-cols-2 lg:grid-cols-3`.
+2. **Navbar (`Navbar.tsx`):** menu mobile (hamburger `FiMenu`/`FiX` + panel `#mobile-menu` via framer-motion) dengan `aria-expanded`, `aria-controls`, `aria-label`; menutup saat link diklik, `Escape`, klik di luar nav, atau breakpoint `md`. `navLinks` menjadi satu sumber (ID `testimonials` dihapus), `aria-current="page"` pada link aktif, listener scroll `passive`, toggle tema memakai `FiMoon`/`FiSun` + `aria-pressed`.
+3. **Hero (`HeroSection.tsx`):** CTA `flex-col sm:flex-row` + lebar penuh di mobile; link CV `/file/CV_Ananggi_Widian.pdf` dengan `download`; `hover:bg-gold/80` (mengganti `hover:bg-opacity-80` Tailwind v3 yang tidak berfungsi di v4); `focus-visible` ring; ring `animate-ping` `aria-hidden` + `overflow-hidden` di section; `overflow-x: clip` di `html`/`body` (`index.css`) menghilangkan scroll horizontal di mobile.
+4. **Konten (`data.ts`):** title `Full Stack Web Developer`; `about`, `heroTagline`, `footerTagline` Bahasa Indonesia; `stats` menjadi array 3 item (2 tahun belajar & membangun, 3 proyek, 2 pelatihan & sertifikasi; `clients` dihapus); `languages` (Indonesia, Inggris, Jepang JLPT N3); `skills` menjadi 6 grup (`SkillGroup`: front-end, back-end, database, DevOps, AI/ML dengan badge "Sedang dipelajari", lainnya) diambil dari CV; experience, education (Universitas Terbuka & Universitas Lampung; entri Human Academy dihapus mengikuti CV), `certifications` (Harisenin.com, Udemy), `contact` (email `ananggiwidian@gmail.com`, telepon/WhatsApp `+62 857-8330-8131`, lokasi Lampung, Indonesia). Komentar `testimonials` dihapus. Semua interface diekspor.
+5. **Section lain:** `SkillsSection` diubah dari progress bar persentase menjadi kartu kategori + chip teknologi; `AboutSection` memakai `statIcons` dan menambah blok Bahasa; `ExperienceSection` judul "Pengalaman" + key stabil; `EducationSection` menambah `note` dan blok Pelatihan & Sertifikasi.
+6. **Kontak (`ContactSection.tsx`):** form terkontrol dengan `required`, `minLength`, `name`, `autoComplete`, honeypot `_gotcha`, tombol disabled saat submit, dan pesan status `role="status"`. Bila `VITE_CONTACT_FORM_ENDPOINT` kosong → `mailto:` dengan draf terisi; bila diisi → `POST` JSON `{ name, email, message, _gotcha }`. Ditambahkan info kontak (email asli + tombol salin, WhatsApp, lokasi), ikon sosial dengan `aria-label`, dan `focus-visible` ring.
+7. **Aset & konfigurasi:** `public/file/cv.docx` dihapus, diganti `public/file/CV_Ananggi_Widian.pdf` (dari `Downloads/CV_Ananggi_Widian.pdf`); `public/images/elearning-cover.svg` ditambahkan; `index.html` `lang="id"` + meta description baru; `.env.example` dan aturan ignore `.env` di `.gitignore`.
+8. **Dokumentasi:** `README.md` ditulis ulang sebagai dokumentasi project; `AGENTS.md`, `docs/PROJECT_OVERVIEW.md`, `docs/ARCHITECTURE.md`, `docs/FEATURES.md`, `docs/ROADMAP.md`, dan log ini diperbarui.
+
+**Verifikasi:**
+- `npx tsc -b` lolos.
+- `npm run lint` lolos tanpa error.
+- `npm run build` lolos (`dist/assets/index-*.js` ~392.6 KB / gzip ~124.9 KB), masih dengan 2 warning lama: urutan `@import` Google Fonts dan `/grain.png` yang belum ada.
+- Pengecekan browser desktop (Chrome): Hero, About, Skills, Experience, Education, Portofolio, Kontak tampil; tidak ada error console.
+- Pengecekan mobile 390×844 (Playwright + Chrome): tidak ada overflow horizontal (`scrollWidth` 390 = `innerWidth`), tombol CTA menumpuk vertikal, menu hamburger membuka/menutup dan mengarah ke section, 3 kartu portofolio terbaca tanpa hover, submit form menampilkan pesan fallback `mailto:`.
+
+**Sisa yang belum ditangani:** lihat `docs/ROADMAP.md` (P0–P3) — antara lain `/grain.png`, kontras emas di light mode, loading 2 detik + animasi Hero/flash tema, warning CSS, `prefers-reduced-motion`, optimasi berat gambar, SEO lanjutan, test/CI, dan `BrowserRouter` yang belum terpakai.
+
 ## 2026-12-29 — Branding Azcurt, aset profil/CV/portofolio, merge sesi worktree
 
 **Cakupan:** menggabungkan perubahan sesi worktree ke working tree utama, lalu menyatukan perubahan yang sudah ada di repo utama (foto profil, CV, portofolio, sosial media) dengan perubahan sesi ini. `npm install`, `npm run build`, dan `npm run lint` dijalankan.

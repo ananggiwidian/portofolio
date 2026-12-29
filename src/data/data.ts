@@ -1,154 +1,216 @@
 // src/data/data.ts
 
-interface Stat {
-  years: number;
-  projects: number;
-  clients: number;
+export interface Stat {
+  id: 'years' | 'projects' | 'certifications';
+  value: string;
+  label: string;
 }
 
-interface Skill {
+export interface Language {
   name: string;
-  level: number;
+  level: string;
 }
 
-interface Experience {
+export type SkillGroupId = 'frontend' | 'backend' | 'database' | 'devops' | 'ai' | 'other';
+
+export interface SkillGroup {
+  id: SkillGroupId;
+  title: string;
+  badge?: string;
+  items: string[];
+}
+
+export interface Experience {
   position: string;
   company: string;
   period: string;
   description: string;
 }
 
-interface Education {
+export interface Education {
   degree: string;
   institution: string;
   year: string;
+  note?: string;
 }
 
-interface Portfolio {
+export interface Certification {
+  title: string;
+  issuer: string;
+  period?: string;
+}
+
+export interface Portfolio {
   title: string;
   description: string;
   image: string;
   tags: string[];
-  demo: string;
+  demo?: string;
   github: string;
 }
 
-// interface Testimonial {
-//   quote: string;
-//   name: string;
-//   title: string;
-//   photo: string;
-// }
-
-interface Social {
+export interface Social {
   linkedin: string;
   github: string;
   instagram: string;
 }
 
-interface PersonalData {
+export interface Contact {
+  email: string;
+  phone: string;
+  whatsapp: string;
+  location: string;
+}
+
+export interface PersonalData {
   name: string;
   title: string;
   heroTagline: string;
   profileImage: string;
   about: string;
-  stats: Stat;
+  stats: Stat[];
   softSkills: string[];
-  skills: Skill[];
+  languages: Language[];
+  skills: SkillGroup[];
   experience: Experience[];
   education: Education[];
+  certifications: Certification[];
   portfolio: Portfolio[];
-  // testimonials: Testimonial[];
   social: Social;
+  contact: Contact;
   footerTagline: string;
 }
 
 export const personalData: PersonalData = {
   name: "Ananggi Widian",
-  title: "Web Developer and AI Enginer",
-  heroTagline: "Merancang web yang elegan, melatih AI yang bermakna",
+  title: "Full Stack Web Developer",
+  heroTagline: "Membangun aplikasi web yang responsif dan rapi, dari front-end hingga database.",
   profileImage: "/images/profile.jpg",
-  about: "I'm a Web Developer and AI Engineer with a genuine passion for growth. I don't just build products, I constantly push my skills forward, staying at the edge of what's possible in web technology and artificial intelligence. Every project is a chance to learn something new and deliver something better.",
-  stats: {
-    years: 2,
-    projects: 12,
-    clients: 4,
-  },
+  about:
+    "Saya Full Stack Web Developer lulusan bootcamp Harisenin.com dan mahasiswa tingkat akhir S1 Sistem Informasi (IPK 3,35). Saya terbiasa membangun aplikasi web dengan React.js, Tailwind CSS, dan Supabase — mulai dari aplikasi manajemen toko (POS) hingga website e-learning. Latar belakang studi Matematika melatih saya berpikir analitis dalam memecahkan masalah, dan saat ini saya terus mendalami AI serta Machine Learning.",
+  stats: [
+    { id: 'years', value: '2', label: 'Tahun Belajar & Membangun' },
+    { id: 'projects', value: '3', label: 'Proyek' },
+    { id: 'certifications', value: '2', label: 'Pelatihan & Sertifikasi' },
+  ],
   softSkills: ["Kolaborasi", "Riset", "Komunikasi", "Detail-Orientasi"],
+  languages: [
+    { name: "Indonesia", level: "Bahasa ibu" },
+    { name: "Inggris", level: "Aktif" },
+    { name: "Jepang", level: "JLPT N3" },
+  ],
   skills: [
-    { name: "Frontend",      level: 90 },
-    { name: "Backend",       level: 70 },
-    { name: "UI/UX Design",  level: 85 },
-    { name: "Motion Design", level: 60 },
+    {
+      id: 'frontend',
+      title: 'Front-end',
+      items: ['HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'JavaScript (ES6+)', 'React.js', 'TypeScript'],
+    },
+    {
+      id: 'backend',
+      title: 'Back-end',
+      items: ['Node.js', 'Express.js', 'Python', 'Flask', 'Django'],
+    },
+    {
+      id: 'database',
+      title: 'Database & BaaS',
+      items: ['MongoDB', 'MySQL', 'PostgreSQL', 'Supabase'],
+    },
+    {
+      id: 'devops',
+      title: 'DevOps & Tools',
+      items: ['Git', 'GitHub', 'Docker', 'RESTful API', 'Postman'],
+    },
+    {
+      id: 'ai',
+      title: 'AI & Machine Learning',
+      badge: 'Sedang dipelajari',
+      items: ['Python', 'TensorFlow', 'PyTorch', 'scikit-learn', 'Dasar-dasar NLP'],
+    },
+    {
+      id: 'other',
+      title: 'Lainnya',
+      items: ['Responsive Design', 'Prinsip UI/UX', 'Agile/Scrum'],
+    },
   ],
   experience: [
-  {
-    position: "Bootcamp Student — Web Development",
-    company: "Harisenin.com",
-    period: "2025",
-    description: "Completed an intensive web development bootcamp covering modern frontend and backend technologies. Built real-world projects and collaborated with peers in a professional learning environment.",
-  },
-  {
-    position: "Self-Taught AI & Web Developer",
-    company: "Independent Learning",
-    period: "2024 - Sekarang",
-    description: "Continuously expanding skills through online courses, hands-on personal projects, and staying up to date with the latest advancements in web development and artificial intelligence.",
-  },
-],
+    {
+      position: "Full Stack Web Developer Bootcamp",
+      company: "Harisenin.com",
+      period: "2025",
+      description:
+        "Lulus Januari 2025 setelah menyelesaikan program bootcamp full stack web development. Membangun proyek nyata dari front-end hingga back-end dan berkolaborasi dengan sesama peserta.",
+    },
+    {
+      position: "Self-Taught Web & AI Developer",
+      company: "Independent Learning",
+      period: "2024 – Sekarang",
+      description:
+        "Terus mengembangkan kemampuan lewat kursus online dan proyek pribadi, termasuk menyelesaikan The Complete Web Development Bootcamp di Udemy. Saat ini mendalami AI dan Machine Learning.",
+    },
+  ],
   education: [
-  {
-    degree: "Information Systems",
-    institution: "Universitas Terbuka (Open University)",
-    year: "2023 - Present",
-  },
-  {
-    degree: "Japanese Language & Culture",
-    institution: "Human Academy Osaka, Japan",
-    year: "2022 - 2024",
-  },
-  {
-    degree: "Mathematics Education (2018 - 2022)",
-    institution: "University of Lampung (UNILA)",
-    year: "Did Not Complete",
-  },
-],
+    {
+      degree: "S1 Sistem Informasi",
+      institution: "Universitas Terbuka",
+      year: "2022 – 2027 (perkiraan)",
+      note: "IPK 3,35 (sementara) · Seluruh mata kuliah selesai, menunggu wisuda",
+    },
+    {
+      degree: "Pendidikan Matematika",
+      institution: "Universitas Lampung",
+      year: "Mulai 2018",
+      note: "Studi tidak dilanjutkan",
+    },
+  ],
+  certifications: [
+    {
+      title: "Full Stack Web Developer Bootcamp",
+      issuer: "Harisenin.com",
+      period: "Lulus Januari 2025",
+    },
+    {
+      title: "The Complete Web Development Bootcamp",
+      issuer: "Udemy",
+    },
+  ],
   portfolio: [
     {
-      title: "Web Management Toko",
-      description: "Sistem manajemen toko online dengan fitur lengkap untuk pemilik bisnis.",
+      title: "Web Manajemen Toko (POS)",
+      description:
+        "Aplikasi web pengelolaan toko dan transaksi dengan login multi-user dua peran (kasir & admin), berbagai metode pembayaran, pemantauan stok, dan laporan penjualan mingguan. Terintegrasi dengan database Supabase.",
       image: "/images/portfolio1.PNG",
-      tags: ["React", "supabase", "Tailwind"],
+      tags: ["React.js", "Tailwind CSS", "Supabase"],
       demo: "https://web-manajemen-toko.vercel.app/",
       github: "https://github.com/ananggiwidian/web-manajemen-toko",
     },
     {
+      title: "E-Learning Website",
+      description:
+        "Website pendukung kegiatan pembelajaran online dengan halaman landing, autentikasi, katalog produk, checkout, dan notifikasi. Antarmuka responsif di berbagai ukuran layar.",
+      image: "/images/elearning-cover.svg",
+      tags: ["React.js", "Vite", "Tailwind CSS"],
+      github: "https://github.com/ananggiwidian/E-Learning-website",
+    },
+    {
       title: "Online Course Platform",
-      description: "Plataform kursus online dengan fitur pembelajaran interaktif.",
+      description:
+        "Platform kursus online dengan katalog kursus, keranjang belanja, dan alur checkout yang terhubung ke REST API Express. State produk dan keranjang dikelola dengan Redux Toolkit.",
       image: "/images/portfolio2.PNG",
-      tags: ["backend", "Next.js", "Tailwind"],
+      tags: ["React.js", "Redux Toolkit", "Express.js"],
       demo: "https://online-couse2.vercel.app/",
       github: "https://github.com/ananggiwidian/OnlineCouse2",
     },
-  
   ],
-  // testimonials: [
-  //   {
-  //     quote: "Bekerja dengan Alessandra adalah pengalaman luar biasa. Detail dan estetikanya sangat tajam.",
-  //     name: "James P.",
-  //     title: "Creative Director, Studio Luxe",
-  //     photo: "/images/client1.jpg",
-  //   },
-  //   {
-  //     quote: "Kode yang bersih dan desain yang memukau. Dia mengerti betul kebutuhan brand premium.",
-  //     name: "Maya S.",
-  //     title: "Founder, Noir Agency",
-  //     photo: "/images/client2.jpg",
-  //   },
-  // ],
   social: {
     linkedin: "https://www.linkedin.com/in/ananggi-widian/",
     github: "https://github.com/ananggiwidian",
     instagram: "https://instagram.com/ananggiwidian",
   },
-  footerTagline: "Building the future with machine intelligence.",
+  contact: {
+    email: "ananggiwidian@gmail.com",
+    phone: "+62 857-8330-8131",
+    whatsapp: "https://wa.me/6285783308131",
+    location: "Lampung, Indonesia",
+  },
+  footerTagline: "Membangun web yang rapi dari front-end hingga database.",
 };

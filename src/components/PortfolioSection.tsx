@@ -1,61 +1,74 @@
 import { useInView } from 'react-intersection-observer';
 import { motion } from 'framer-motion';
+import { FiExternalLink, FiGithub } from 'react-icons/fi';
 import { personalData } from '../data/data';
-
-// ← tambahkan interface
-interface Project {
-  title: string;
-  description: string;
-  image: string;
-  tags: string[];
-  demo: string;
-  github: string;
-}
+import type { Portfolio } from '../data/data';
 
 interface PortfolioCardProps {
-  project: Project;
+  project: Portfolio;
   index: number;
   inView: boolean;
 }
 
-const PortfolioCard = ({ project, index, inView }: PortfolioCardProps) => {  // ← tambah tipe
+const focusRing =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
+
+const PortfolioCard = ({ project, index, inView }: PortfolioCardProps) => {
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ delay: index * 0.1 }}
-      className="group relative overflow-hidden bg-offwhite dark:bg-charcoal border border-gold/20"
+      className="group flex flex-col overflow-hidden bg-offwhite dark:bg-charcoal border border-gold/20 hover:border-gold/50 transition-colors"
     >
-      <div className="aspect-video overflow-hidden">
+      <div className="aspect-video overflow-hidden border-b border-gold/10 bg-charcoal/5 dark:bg-offwhite/5">
         <img
           src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          alt={`Pratinjau proyek ${project.title}`}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
       </div>
-      <div className="absolute inset-0 bg-linear-to-t from-charcoal via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
-        {/* ↑ ganti bg-gradient-to-t → bg-linear-to-t (Tailwind v4) */}
-        <div className="text-offwhite">
-          <h3 className="font-display text-xl mb-2">{project.title}</h3>
-          <p className="text-sm mb-3">{project.description}</p>
-          <div className="flex flex-wrap gap-2 mb-3">
-            {project.tags.map((tag: string) => (  // ← tambah : string
-              <span key={tag} className="text-xs px-2 py-1 bg-gold text-charcoal rounded">
-                {tag}
-              </span>
-            ))}
-          </div>
-          <div className="flex gap-3">
-            <a href={project.demo} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-2 hover:text-gold">
+
+      <div className="flex flex-col flex-1 p-6">
+        <h3 className="font-display text-xl mb-2">{project.title}</h3>
+        <p className="text-sm opacity-80 leading-relaxed mb-4 flex-1">{project.description}</p>
+
+        <ul className="flex flex-wrap gap-2 mb-5" aria-label={`Teknologi ${project.title}`}>
+          {project.tags.map((tag) => (
+            <li key={tag} className="text-xs px-2 py-1 bg-gold text-charcoal rounded">
+              {tag}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-wrap gap-3 mt-auto">
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-2 px-4 py-2 text-sm bg-gold text-charcoal font-medium hover:bg-gold/80 transition ${focusRing}`}
+            >
+              <FiExternalLink aria-hidden="true" />
               Demo
+              <span className="sr-only"> {project.title}</span>
             </a>
-            <a href={project.github} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-2 hover:text-gold">
-              GitHub
-            </a>
-          </div>
+          )}
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-2 px-4 py-2 text-sm border border-gold text-gold hover:bg-gold hover:text-charcoal transition ${focusRing}`}
+          >
+            <FiGithub aria-hidden="true" />
+            GitHub
+            <span className="sr-only"> {project.title}</span>
+          </a>
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };
 
@@ -75,7 +88,7 @@ const PortfolioSection = () => {
         </motion.h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {personalData.portfolio.map((project, idx) => (
-            <PortfolioCard key={idx} project={project} index={idx} inView={inView} />
+            <PortfolioCard key={project.title} project={project} index={idx} inView={inView} />
           ))}
         </div>
       </div>
